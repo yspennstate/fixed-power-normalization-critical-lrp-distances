@@ -1,5 +1,7 @@
 # A Fixed Power Normalization for Critical Long-Range Percolation Chemical Distances
 
+**Paper:** [PDF](fixed-power-normalization-critical-lrp-distances.pdf) · [Zenodo record](https://doi.org/10.5281/zenodo.25766785)
+
 **Author:** Yitzchak Shmalo (The Hebrew University of Jerusalem; Axia BRAG Research Partnership)
 
 ## Overview
