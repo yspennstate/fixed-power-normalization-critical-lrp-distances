@@ -1,0 +1,472 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\hypersetup{
+  pdftitle={A Fixed Power Normalization for Critical Long-Range Percolation Chemical Distances},
+  pdfauthor={Yitzchak Shmalo}
+}
+
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\med}{\mathrm{med}}
+
+\title{A Fixed Power Normalization for Critical Long-Range Percolation Chemical Distances}
+
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the integrated independent critical long-range percolation model on $\Z^d$ ($d \ge 1$, intensity $\beta > 0$) with connection probabilities $1 - \exp(-\beta \int_{u+C}\int_{v+C} |x-y|^{-2d}\,dy\,dx)$ and distance exponent $\theta = \theta_d(\beta) \in (0, 1)$, we prove that the expected chemical distance satisfies $\E D(0, ne_1) \sim c\, n^{\theta}$ for a finite positive constant $c \in (0, \infty)$. Consequently, the rescaled fields $n^{-\theta} D(\lfloor n\cdot\rfloor, \lfloor n\cdot\rfloor)$ converge locally uniformly in law to $c M$, where $M$ is the strong $\beta$-LRP metric of Ding, Fan, and Huang normalized by $\E M(0, e_1) = 1$, and their median scale $a_n = \med\,D(0, n\mathbf{1})$ satisfies $a_n \sim c'\, n^\theta$ so that $n^\theta$ replaces the moving median normalization. Coupling a unit-mesh lattice and an integer $1/q$-refinement through the same Euclidean Poisson pair process compares local units uniformly in $q$ via weighted plane-tree bounds and last-visit box skipping.
+\end{abstract}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Long-range percolation on $\Z^d$, initiated by Schulman \cite{Schulman83} and Newman and Schulman \cite{NewmanSchulman86}, connects distant vertices $u, v \in \Z^d$ independently with probability decaying as $\beta |u - v|^{-s}$. Its chemical (graph) distance exhibits distinct scaling phases according to $s$: polylogarithmic in $\log n$ for $d < s < 2d$ \cite{BenjaminiBerger01,Coppersmith02,Biskup04,Biskup11}, linear for $s > 2d$, and a scale-invariant polynomial power $n^{\theta_d(\beta)}$ with $\theta_d(\beta) \in (0, 1)$ at the critical decay $s = 2d$ \cite{Baumler23CMP,BaumlerBerger24,Baumler25EJP} (see also \cite{Hutchcroft22} for critical two-point function bounds).
+
+In the critical regime $s = 2d$, B\"aumler \cite{Baumler23CMP} established that typical chemical distances across scale $n$ grow as $n^{\theta_d(\beta)}$ up to multiplicative constants, with uniform stretched-exponential moments for cube diameters, and proved polynomial volume growth of balls \cite{Baumler26AIHP}. Subsequently, Ding, Fan, and Huang \cite{DingFanHuang26} proved that the rescaled distance field divided by the deterministic median $a_n = \med\,D(0, n\mathbf{1})$ (satisfying $a_n \asymp n^{\theta_d(\beta)}$) converges locally uniformly in law to a unique strong $\beta$-LRP metric characterized by geometric axioms (see also \cite{DingFanHuang25} for geodesic uniqueness and dimension). In both \cite{DingFanHuang26} and \cite{DingFanHuang25}, the scaling normalization remains the moving median $a_n$ of order $n^{\theta_d(\beta)}$, which a priori allows bounded slow oscillations such as $2 + \sin(\log\log(n + 3))$. We know of no proof in the literature that the mean $\E D(0, ne_1)$ or median $a_n$ is asymptotic to a fixed constant multiple of $n^{\theta_d(\beta)}$ (the recent work of B\"aumler and Hutchcroft \cite{BaumlerHutchcroft26} establishes metric and resistance growth dimensions for one-dimensional self-similar random quotients of $\R$, a distinct question).
+
+Fix dimension \leavevmode\phantomsection\label{nt:dimd}$d \ge 1$, intensity \leavevmode\phantomsection\label{nt:betaint}$\beta > 0$, and the unit cube \leavevmode\phantomsection\label{nt:Ccube}$C := [0, 1)^d$. Independently join distinct vertices $u, v \in \Z^d$ by an open edge with probability
+\begin{equation}\label{eq:model_prob}
+1 - \exp\!\left\{-\beta \int_{u + C} \int_{v + C} |x - y|^{-2d}\,dy\,dx\right\},
+\end{equation}
+where $|\cdot|$ is the Euclidean norm and divergent integrals force edges (so vertices whose closed cubes touch, including all $\ell^\infty$ nearest neighbours, are joined with probability~$1$, matching the $p_1 = 1$ integrated discrete model of \cite{DingFanHuang26}). Write \leavevmode\phantomsection\label{nt:Ddist}$D(u, v)$ for graph (edge-count) distance, \leavevmode\phantomsection\label{nt:e1vec}$e_1 := (1, 0, \dots, 0)$, \leavevmode\phantomsection\label{nt:onevec}$\mathbf{1} := (1, \dots, 1) \in \Z^d$, \leavevmode\phantomsection\label{nt:fnmean}$f(n) := \E D(0, n e_1)$, and \leavevmode\phantomsection\label{nt:thetaexp}$\theta := \theta_d(\beta) \in (0, 1)$ for the distance exponent of \cite{Baumler23CMP}.
+
+\begin{theorem}[Fixed power asymptotic and metric scaling limit]\label{thm:main}
+For every $d \ge 1$ and $\beta > 0$ in the model \eqref{eq:model_prob}, there exists a finite positive constant \leavevmode\phantomsection\label{nt:cconst}$c \in (0, \infty)$ such that
+\begin{equation}\label{eq:mean_asymp}
+f(n) = \E D(0, n e_1) \sim c\, n^{\theta} \qquad \text{as } n \to \infty.
+\end{equation}
+Consequently, the rescaled distance fields $n^{-\theta} D(\lfloor n\cdot\rfloor, \lfloor n\cdot\rfloor)$ converge locally uniformly in law on $\R^d \times \R^d$ to $c M$, where \leavevmode\phantomsection\label{nt:Mmetric}$M$ is the unique strong $\beta$-LRP metric of \cite{DingFanHuang26} normalized by $\E M(0, e_1) = 1$.
+\end{theorem}
+
+\begin{corollary}[Asymptotic of the median normalization]\label{cor:median}
+Let \leavevmode\phantomsection\label{nt:anmed}$a_n := \med\,D(0, n\mathbf{1})$ denote the median normalization of \cite{DingFanHuang26}. There exists a unique constant \leavevmode\phantomsection\label{nt:cprime}$c' \in (0, \infty)$ such that $a_n \sim c'\, n^{\theta}$ as $n \to \infty$. In particular, the normalization by $a_n$ in \cite[Theorem~1.4]{DingFanHuang26} may be replaced by the fixed power $n^{\theta}$.
+\end{corollary}
+
+\begin{proof}[Proof of \Cref{cor:median} from \Cref{thm:main}]
+By \cite[Theorem~1.4]{DingFanHuang26}, the full sequence $a_n^{-1} D(\lfloor n\cdot\rfloor, \lfloor n\cdot\rfloor)$ converges locally uniformly in law to a fixed strong $\beta$-LRP metric $M_0$, with $0 < \E M_0(0, \mathbf{1}) < \infty$ by the uniform exponential moment bound \cite[Theorem~6.1, (59)]{Baumler23CMP} and almost sure positivity $M_0(0, \mathbf{1}) > 0$ from \cite[Proposition~1.14]{DingFanHuang26}. By \cite[Lemma~1.6]{DingFanHuang26}, the sequence $a_n / n^{\theta}$ is bounded above and away from zero. Along any subsequence $\{n_k\}$ with $a_{n_k}/n_k^{\theta} \to \gamma \in (0, \infty)$, \Cref{thm:main} implies that $a_{n_k}^{-1} D(0, n_k \mathbf{1}) = (n_k^{\theta}/a_{n_k})\, n_k^{-\theta} D(0, n_k \mathbf{1})$ converges in law to $(c/\gamma) M(0, \mathbf{1})$. Matching limit laws gives $M_0(0, \mathbf{1}) \stackrel{d}{=} (c/\gamma) M(0, \mathbf{1})$, and taking expectations yields the unique subsequential limit $\gamma = c\,\E M(0, \mathbf{1}) / \E M_0(0, \mathbf{1}) \in (0, \infty)$. Setting $c' := \gamma$ proves $a_n \sim c'\, n^{\theta}$.
+\end{proof}
+
+\subsection{External inputs and slow variation}\label{sec:inputs}
+
+We record the external inputs from \cite{Baumler23CMP,Baumler26AIHP,DingFanHuang26}, using the numbering of those texts (with \cite{DingFanHuang26} cited by the numbering of \texttt{arXiv:2308.00621}). Throughout, $C_0, C_1, C_2, \dots$ denote positive constants depending only on $(d, \beta)$ that may change from line to line.
+\begin{enumerate}[nosep]
+\item \emph{Stretched-exponential cube diameter moment \cite[Theorem~6.1, (59)]{Baumler23CMP}:} The internal graph diameter of a lattice cube of side $n$, divided by $n^{\theta}$, has uniformly bounded exponential moment of some power $\eta > 1$ (hence uniformly bounded exponential moments of every linear order).
+\item \emph{Polynomial ball-volume bound \cite[Theorem~1.4]{Baumler26AIHP}:} For every $t \ge 0$,
+\begin{equation}\label{eq:volume}
+\sum_{z \in \Z^d} \Pb\bigl(D(0, z) \le t\bigr) \le C_0 (1 + t)^{d/\theta}.
+\end{equation}
+Indeed, splitting the sum at $|z| \le t^{1/\theta}$ gives $O(t^{d/\theta})$ terms of probability at most~$1$, while summing the upper tail $C_0 t^{2d/\theta}|z|^{-2d}$ from \cite[Theorem~1.4]{Baumler26AIHP} over $|z| > t^{1/\theta}$ contributes $O(t^{d/\theta})$.
+\item \emph{Metric convergence, driving edges, and internal metrics \cite{DingFanHuang26}:} By \cite[Theorem~1.4 and Lemma~1.6]{DingFanHuang26}, $a_n^{-1} D(\lfloor n\cdot\rfloor, \lfloor n\cdot\rfloor)$ converges locally uniformly in law to a strong $\beta$-LRP metric characterized by \cite[Definition~1.3]{DingFanHuang26}, which is a measurable function of its driving Poisson edge set \leavevmode\phantomsection\label{nt:Eedges}$\mathcal{E}$ (intensity $\beta |x - y|^{-2d}\,dx\,dy$ on unordered pairs of $\R^d$, equivalently half that intensity on ordered pairs) and satisfies exact scaling (Axiom~IV). By \cite[Proposition~1.14]{DingFanHuang26}, almost surely $M(x, y) = 0$ off the diagonal if and only if $\langle x, y\rangle \in \mathcal{E}$, and $(\R^d / {\sim}, M)$ is a length space; in particular, distinct fixed points have strictly positive distance almost surely. Moreover, for any subset $Y \subset \R^d$, \cite{DingFanHuang26} defines the internal metric $M(x, y; Y) := \inf_{P \subset Y} \mathrm{len}(P; M)$ over all continuous paths $P$ in $Y$ connecting $x$ to $y$, and \cite[Lemma~4.17]{DingFanHuang26} provides joint subsequential convergence of the ambient rescaled metric and its internal metrics on open dyadic sets.
+\end{enumerate}
+
+By the uniform cube-diameter exponential moment, the expectations in median units converge to a finite positive limit at $(0, e_1)$. Hence $f(n) \asymp n^{\theta}$, and the distance fields normalized by $f(n)$ converge locally uniformly in law to $M$ (with $\E M(0, e_1) = 1$). Setting \leavevmode\phantomsection\label{nt:Fnratio}$F_n := f(n)/n^{\theta}$, evaluation along moving points $j/n \to s > 0$, uniform integrability from the cube moment, and scale covariance of $M$ yield the slow-variation property
+\begin{equation}\label{eq:slow}
+\frac{F_j}{F_n} \longrightarrow 1 \qquad \text{whenever } j/n \to s \in (0, \infty).
+\end{equation}
+Property \eqref{eq:slow} alone does not preclude bounded slow oscillations such as $F_n = 2 + \sin(\log\log(n + 3))$ (\Cref{fig:osc}(a)). The core of the proof of \Cref{thm:main} is to establish a one-sided multiplicative comparison $F_{qR} \ge F_R - C'\varepsilon$ uniform over all integer refinements $q \ge 1$.
+
+\section{Two Coupled Lattices in Each Box}\label{sec:mesh}
+
+\leavevmode\phantomsection\label{nt:qref}Fix an integer refinement $q \ge 1$. Couple a \emph{source graph} on $\Z^d$ and a \emph{target graph} on $\Z^d$ using a single common Poisson point process of unordered Euclidean pairs in $\R^d \times \R^d$ with intensity $\beta |x - y|^{-2d}\,dx\,dy$ (\Cref{fig:coupling}(a)):
+\begin{itemize}[nosep]
+\item In the \emph{source graph}, join distinct sites $u, v \in \Z^d$ if at least one Poisson pair connects $u + C$ and $v + C$.
+\item In the \emph{target graph}, partition $\R^d$ into subcells of side $1/q$ indexed by $q$ times their lower-left corners ($w \in \Z^d$ corresponds to $q^{-1}(w + C)$), and join distinct $w, w' \in \Z^d$ if some Poisson pair connects their subcells.
+\end{itemize}
+The natural embedding of a source site $x \in \Z^d$ into the target lattice is $qx \in \Z^d$. Denote graph distance in the target graph by \leavevmode\phantomsection\label{nt:Dprime}$D'$. By exact scale invariance of the intensity measure $|x - y|^{-2d}\,dx\,dy$ under dilation by $q$, both the source and target graphs have exact marginal law \eqref{eq:model_prob}. Because the source graph depends only on Poisson pairs connecting \emph{distinct} unit cells $u + C \neq v + C$, the source graph is independent of the collection of Poisson pairs internal to individual source cells $u + C$.
+
+For an integer scale \leavevmode\phantomsection\label{nt:Rscale}$R \ge 1$, divide physical coordinates by $R$ and normalize source distances by $f(R)$ and target distances by $f(qR)$. We claim that as $R \to \infty$, even for an arbitrary sequence $q = q(R) \ge 1$, the pair of normalized distance fields converges jointly in law (locally uniformly on $\R^d \times \R^d$) to $(M, M)$. Indeed, the rescaled driving Poisson process has a fixed law independent of $(R, q)$, and both off-diagonal lattice edge processes converge vaguely to it jointly: on any compact set bounded away from the diagonal, only finitely many Poisson pairs can contribute inside a small compact enlargement, and discretization moves endpoints by at most $O(1/R)$ (and $O(1/(qR))$ on the target), eventually separating all such pairs. In any joint subsequential limit $(M_1, M_2)$, every atom of the common Poisson process produces a zero of both $M_1$ and $M_2$ by local uniform convergence and the unit edge cost ($1/f(R) \to 0$ and $1/f(qR) \to 0$). Since the expected number of off-diagonal zero pairs of each marginal inside every compact exhaustion away from the diagonal equals that of the common Poisson process by \cite[Proposition~1.14]{DingFanHuang26}, inclusion forces equality of both zero sets with the common driving process. By \cite[Definition~1.3]{DingFanHuang26}, a strong $\beta$-LRP metric is a measurable function of its driving edge set; hence both mean-normalized marginals equal the same measurable function of the common Poisson process, proving $M_1 = M_2$ almost surely.
+
+Partition the source lattice into boxes $R(i + C)$ indexed by \leavevmode\phantomsection\label{nt:ibox}$i \in \Z^d$. Relative to the origin $Ri$ in scaled coordinates (dividing physical space by $R$), define the inner closed box \leavevmode\phantomsection\label{nt:Kbox}$K := [-1, 2]^d$ and outer open dyadic box \leavevmode\phantomsection\label{nt:Wbox}$W := (-3, 4)^d$. For slack \leavevmode\phantomsection\label{nt:xislack}$\xi > 0$, declare box $i$ \emph{marked} if there exists a source path of $j \ge 1$ steps from $x$ to $y$ remaining inside $Ri + RK$ such that
+\begin{equation}\label{eq:mark}
+\frac{D'(qx, qy;\, qRi + qRW)}{f(qR)} > \frac{j}{f(R)} + \xi,
+\end{equation}
+where $D'(\cdot, \cdot;\, qRi + qRW)$ denotes the internal target graph distance using only target vertices whose subcells lie inside the scaled open box $W$ centered at $Ri$.
+
+\begin{lemma}[Vanishing mark probability and finite-color independence]\label{lem:local}
+For every fixed $\xi > 0$, the probability that box $i$ is marked tends to $0$ as $R \to \infty$, uniformly in $q \ge 1$ and $i \in \Z^d$. Moreover, the mark indicators split into a fixed finite number of color classes (depending only on $d$) such that marks within each color class are mutually independent.
+\end{lemma}
+
+\begin{proof}
+Color box indices $i \in \Z^d$ modulo a fixed integer exceeding $7$ in each coordinate; enlarged boxes $Ri + RW$ of the same color are disjoint and depend on disjoint regions of the Poisson pair process, yielding independence within each color class. By translation invariance, set $i = 0$.
+
+Suppose for contradiction that for some $\xi > 0$, along a sequence $(R_k, q_k)$ with $R_k \to \infty$, the probability of \eqref{eq:mark} stays bounded away from zero. Applying \cite[Lemma~4.17]{DingFanHuang26} to the open dyadic set $W = (-3, 4)^d$, passing to a further subsequence ensures that the normalized target internal metric on $K$ converges jointly with both ambient normalized fields (source and target) to $(M, M, M(\cdot, \cdot; W))$, since the median-to-mean conversion is deterministic. By Skorokhod's representation theorem, work on a probability space with almost sure uniform convergence on compact sets (extending lattice metrics by piecewise-constant interpolation on cells, whose error vanishes uniformly in the continuous limit).
+
+On the event that \eqref{eq:mark} holds infinitely often along the subsequence, select a witnessing source path of length $j_k$ from $x_k$ to $y_k$ in $R_k K$ for each $k$. The normalized lengths $j_k / f(R_k)$ remain bounded above by the converging internal target supremum on $K$ (up to $\xi$). Passing to a further subsequence along which $x_k / R_k \to x \in K$, $y_k / R_k \to y \in K$, and $j_k / f(R_k) \to \ell < \infty$, view each scaled source path as a step function $\gamma_k(s)$ evaluated at times $s = r / f(R_k)$ ($0 \le r \le j_k$) and constant for $s \ge j_k/f(R_k)$. In the compact metric quotient image of $K$ under $M$, uniform convergence of the ambient source metric implies $M(\gamma_k(s), \gamma_k(s')) \le |s - s'| + 1/f(R_k) + o(1)$ uniformly in $s, s' \in [0, \ell]$. Extracting a convergent subsequence on rational times and extending by continuity produces a $1$-Lipschitz curve of duration $\ell$ in the quotient image of $K \subset W$ joining $x$ to $y$, hence of $M$-length at most $\ell$ inside $W$. By the definition of the internal metric $M(\cdot, \cdot; W) = \inf_{P \subset W} \mathrm{len}(P; M)$ in \cite{DingFanHuang26}, we obtain $M(x, y; W) \le \ell$, contradicting the limit $M(x, y; W) \ge \ell + \xi$ of \eqref{eq:mark}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_two_lattice_coupling.pdf}
+\caption{\textbf{Two-lattice Poisson coupling and run-skipping geometry (\Cref{sec:mesh,sec:trip}).} (a)~Source cells of side~$1$ and target subcells of side~$1/q$ ($q = 3$) driven by a single Euclidean Poisson pair process, with inner box $K$, outer box $W$, and intra-cell pairs independent of the source graph. (b)~Cutting a shortest path at jumps $> \delta R$, greedily splitting runs of variation $v > R$ into pieces $\le R$, and skipping to the last expensive piece starting in any box $i_1$ so $Z_{i_1}$ is charged at most once.}
+\label{fig:coupling}
+\end{figure}
+
+\section{Controlling Boxes Selected by a Path}\label{sec:tree}
+
+Fix an integer step budget \leavevmode\phantomsection\label{nt:tbudget}$t \ge 1$ and length threshold \leavevmode\phantomsection\label{nt:hcut}$h \ge 1$. Over all simple paths in the source graph starting at $0$ of length at most $t$ steps, let \leavevmode\phantomsection\label{nt:Nhmax}$N_h$ denote the maximum number of steps of Euclidean length strictly greater than $h$, and let \leavevmode\phantomsection\label{nt:Vhmax}$V_h$ denote the maximum total Euclidean length contributed by steps of Euclidean length at most $h$.
+
+\begin{lemma}[Expected long steps and short-step variation]\label{lem:steps}
+There exists a constant $C_1 = C_1(d, \beta) < \infty$ such that for all integers $t \ge 1$ and all $h \ge 1$,
+\begin{equation}\label{eq:steps_bound}
+\E N_h \le C_1 t h^{-\theta}, \qquad \E V_h \le C_1 t h^{1 - \theta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At any source vertex, the sum of open-edge probabilities over all neighbours at Euclidean distance $> h$ is at most $C_2 h^{-d}$. Fix a positive integer scale parameter \leavevmode\phantomsection\label{nt:ascale}$a \ge 1$. For every integer $k \ge 0$, applying \eqref{eq:volume} at radius $k a$ and using $1 + k a \le (1 + k) a$ yields
+\[
+\sum_{k \ge 0} e^{-k} \sum_{z \in \Z^d} \Pb\bigl(D(0, z) \le k a\bigr)
+\le C_0 a^{d/\theta} \sum_{k \ge 0} (1 + k)^{d/\theta} e^{-k}
+= C_3 a^{d/\theta}.
+\]
+
+On any simple path from $0$ of length $\le t$ witnessing $N_h \ge m$, consider the $m$ edge-disjoint gap segments (of lengths $j_1, \dots, j_m \ge 0$ summing to at most $t$, connecting $y_{r-1}$ to $x_r$ with $y_0 = 0$) immediately preceding the first $m$ long steps (each an oriented edge $\langle x_r, y_r\rangle$ of Euclidean length $> h$). Set \leavevmode\phantomsection\label{nt:krgap}$k_r := \lceil j_r / a \rceil \in \Z_{\ge 0}$; then each gap obeys $D(y_{r-1}, x_r) \le j_r \le k_r a$, and $\sum_{r=1}^m k_r \le \sum_{r=1}^m (j_r / a + 1) \le t/a + m$, so $e^{t/a + m} \prod_{r=1}^m e^{-k_r} \ge 1$. Applying the van den Berg--Kesten (BK) inequality \cite{vdBK85,Reimer00} (first on finite boxes and then taking an exhaustion) to the disjoint occurrence of the $m$ events $\{D(y_{r-1}, x_r) \le k_r a\}$ and $m$ distinct oriented long edges, weighting by $e^{t/a + m} \prod_{r=1}^m e^{-k_r} \ge 1$, and summing sequentially over locations and integers $k_1, \dots, k_m \ge 0$ yields
+\[
+\Pb(N_h \ge m) \le e^{t/a} \bigl(C_4 a^{d/\theta} h^{-d}\bigr)^m \qquad (m \ge 1),
+\]
+where $C_4 = e C_2 C_3$. Fix \leavevmode\phantomsection\label{nt:c0const}$c_0 > 0$ small enough that $C_4 c_0^{d/\theta} \le 1/2$. For $h$ sufficiently large that $c_0 h^{\theta} \ge 1$, set the integer $a := \lfloor c_0 h^{\theta} \rfloor \ge 1$, so that $\frac{1}{2} c_0 h^{\theta} \le a \le c_0 h^{\theta}$ and $C_4 a^{d/\theta} h^{-d} \le 1/2$. If $t \ge a$, bound $\Pb(N_h \ge m) \le 1$ for $m \le 4t/a$ and sum the geometric tail $e^{t/a} 2^{-m}$ over $m > 4t/a$ (which decays exponentially since $1 - 4\ln 2 < -1.77$; \Cref{fig:osc}(b)), obtaining $\E N_h \le C_1 t / a \le C_1' t h^{-\theta}$. If $1 \le t < a$, replace the integer $a$ by the integer $t$ so the geometric base is at most $\frac{1}{2}(t/a)^{d/\theta} \le 1/2$, and sum from $m = 1$ to obtain $\E N_h \le e (t/a)^{d/\theta} \le e (t/a) = O(t h^{-\theta})$ (since $d/\theta > 1$ and $t/a < 1$). Bounded $h$ uses the trivial bound $N_h \le t$. Finally, decomposing steps of length $\le h$ into dyadic bands $(2^{-k-1} h, 2^{-k} h]$ and summing $2^{-k} h\,\E N_{2^{-k-1} h}$ over $k \ge 0$ gives $\E V_h \le C_1 t h^{1 - \theta}$ since $1 - \theta > 0$.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:Uscaled}Set the scaled budget $U := t / R^{\theta}$. Form the \emph{box index graph} on $\Z^d$ by joining distinct box indices $i, i' \in \Z^d$ whenever $\|i - i'\|_\infty \le 2$ or some open source edge connects box $R(i + C)$ to box $R(i' + C)$. The index edges are mutually independent across unordered pairs, with open probability bounded by \leavevmode\phantomsection\label{nt:wdisp}$w(z) := \min(1, C_5 |z|^{-2d})$ at displacement $z = i' - i \neq 0$. The set of boxes visited by any source path starting at $0$ induces a connected subgraph of the box index graph containing $0$. Cutting the path at steps longer than $R$ and greedily partitioning each remaining run into pieces of total Euclidean length at most $R$ (so every pair of consecutive greedy pieces has combined length $> R$, and each piece meets boundedly many boxes) shows that the number of distinct visited boxes is at most $C_6(1 + N_R + V_R/R)$. By \Cref{lem:steps} and Markov's inequality, for $U \ge 1$ the number of visited boxes exceeds \leavevmode\phantomsection\label{nt:Acap}$A U$ with arbitrarily small probability upon choosing $A$ large.
+
+\begin{lemma}[Weighted plane-tree bound on path-selected box sums]\label{lem:trees}
+Let \leavevmode\phantomsection\label{nt:Yibox}$\{Y_i\}_{i \in \Z^d}$ be nonnegative box variables partitioned into \leavevmode\phantomsection\label{nt:Jcolors}$J$ color classes with mutual independence within each color class, allowing arbitrary dependence on the box index graph. Fix $A, \varepsilon > 0$. For sufficiently large \leavevmode\phantomsection\label{nt:lamord}$\lambda > 0$ depending only on $(w, J, A, \varepsilon)$, the uniform bound $\sup_{i \in \Z^d} \E e^{\lambda Y_i} \le 2$ implies that with probability tending to $1$ as $U \to \infty$, every connected subset \leavevmode\phantomsection\label{nt:Ssub}$S$ of the box index graph containing $0$ of cardinality $|S| \le A U$ satisfies $\sum_{i \in S} Y_i \le \varepsilon U$.
+\end{lemma}
+
+\begin{proof}
+Every connected subset $S \ni 0$ of cardinality $m \le A U$ contains a spanning tree rooted at $0$. Enumerate rooted plane trees of $m$ vertices (at most $4^m$ by contour words) embedded injectively into $\Z^d$ with root $0$. For a fixed embedded tree with vertex set $S$ and edge displacements $\{z_e\}$, applying H\"older's inequality with exponents $(4/3, 4)$ between the tree-edge occurrence event and the sum event $\{\sum_{i \in S} Y_i > \varepsilon U\}$, followed by exponential Markov at parameter $\lambda/J$ and $J$-fold H\"older across the $J$ independent color classes, bounds the joint probability by
+\[
+\left(\prod_{e} w(z_e)\right)^{3/4} \left(e^{-\lambda \varepsilon U / J} \left(\prod_{c=1}^J \prod_{i \in S_c} \E e^{\lambda Y_i}\right)^{1/J}\right)^{1/4}
+\le \left(\prod_{e} w(z_e)\right)^{3/4} e^{-\lambda \varepsilon U / (4 J)} 2^{m / (4 J)}.
+\]
+Summing freely over all edge displacements $z_e \in \Z^d \setminus \{0\}$ yields a finite per-edge factor \leavevmode\phantomsection\label{nt:Sig34}$\Sigma_{3/4} := \sum_{z \neq 0} w(z)^{3/4} < \infty$ (since $(|z|^{-2d})^{3/4} = |z|^{-3d/2}$ is summable on $\Z^d$ for every $d \ge 1$). Summing over all $m \le A U$ gives total failure probability at most $\sum_{m=1}^{\lfloor AU \rfloor} (4 \Sigma_{3/4} 2^{1/(4J)})^m e^{-\lambda \varepsilon U / (4J)}$, which tends to $0$ exponentially in $U$ (\Cref{fig:tree}(b)) once $\lambda > (4 J A / \varepsilon)\log(4 \Sigma_{3/4} 2^{1/(4J)})$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig02_subdivision_and_tree_bounds.pdf}
+\caption{\textbf{Combinatorial skipping verification and weighted plane-tree decay (\Cref{lem:trees,sec:trip}).} (a)~Stress test of the last-visit skipping bound (distinct paid boxes $\le m + 3 V_{\delta R}/R$) across $20{,}000$ adversarial and random paths ($0$ violations; maximum ratio $1.000$ attained sharply). (b)~Exponential decay in $U = t/R^\theta$ of the weighted plane-tree tail bound of \Cref{lem:trees} across dimensions $d \in \{1, 2, 3\}$.}
+\label{fig:tree}
+\end{figure}
+
+\section{Uniform One-Sided Refinement Comparison}\label{sec:trip}
+
+We now compare distances on the source and $1/q$-refined target graphs along a shortest path of arbitrary length $n$, with thresholds completely uniform in the refinement factor $q \ge 1$. Fix a budget factor \leavevmode\phantomsection\label{nt:Tmult}$T \ge 1$ and set $t := \lceil T n^{\theta} \rceil$.
+
+\begin{proposition}[One-sided comparison uniform in $q$]\label{prop:compare}
+For every $T \ge 1$ and every \leavevmode\phantomsection\label{nt:epst}$\varepsilon > 0$ and \leavevmode\phantomsection\label{nt:taut}$\tau > 0$, there exists $R_0 = R_0(d, \beta, T, \varepsilon, \tau)$ such that for all integers $R \ge R_0$, every integer $q \ge 1$, and all sufficiently large $n$ (depending on $R, q$), outside an event of probability at most $\tau$,
+\begin{equation}\label{eq:compare}
+D(0, n e_1) \le t \quad \Longrightarrow \quad \frac{D'(0, q n e_1)}{f(qR)} \le \frac{D(0, n e_1)}{f(R)} + \varepsilon U,
+\end{equation}
+where $U = t / R^{\theta}$.
+\end{proposition}
+
+\begin{proof}
+On $\{D(0, n e_1) \le t\}$, select a shortest source path $\pi$ from $0$ to $n e_1$ using only the source graph (charging zero otherwise). For each box $i \in \Z^d$, let \leavevmode\phantomsection\label{nt:Zdiam}$Z_i$ denote the internal graph diameter in the target graph of the cube of $\ell^\infty$-radius $5qR$ centered at $qRi$, divided by $f(qR)$. By \cite[Theorem~6.1, (59)]{Baumler23CMP}, the variables $\{Z_i\}$ split into finitely many independent color classes and have uniformly bounded exponential moments of every linear order (independent of $q$ and $R$). Fix $A$ large so that the visited-box count exceeds $A U$ with probability at most $\tau / 6$. Applying \Cref{lem:trees} to the truncated tails $Y_i := Z_i \ind_{\{Z_i > L\}}$ (whose exponential moment $\E e^{\lambda Y_i} \to 1$ uniformly in $q, R$ as $L \to \infty$ by Cauchy--Schwarz against the $2\lambda$ exponential moment), choose a fixed cap \leavevmode\phantomsection\label{nt:Lcap}$L \ge 1$ (independent of $q, R$) such that the sum of all $Z_i \ind_{\{Z_i > L\}}$ over any connected set of at most $A U$ boxes containing $0$ exceeds $\varepsilon U / 4$ with probability at most $\tau / 6$ for all large $U$.
+
+Fix a jump fraction \leavevmode\phantomsection\label{nt:delfrac}$\delta \in (0, 1)$ to be chosen below, and cut $\pi$ at every step of Euclidean length strictly greater than $\delta R$ (called a \emph{jump}). Each jump from source site $u$ to $v$ can be routed in the target graph by crossing one open target edge connecting the cells $u + C$ and $v + C$ (which exists by the coupling) and connecting its endpoints to $qu$ and $qv$ inside those two target cells of side $q$. Because intra-cell Poisson pairs are independent of the source graph (which chose $\pi$), conditional on the source graph the expected target cost of each jump is at most $C_7 q^{\theta}$ by the cube-diameter moment bound (including $q = 1$). Taking expectations and invoking \Cref{lem:steps} bounds the expected total jump cost in $f(qR)$ units by
+\[
+\frac{C_7 q^{\theta}}{f(qR)}\,\E N_{\delta R} \le C_8 \frac{q^{\theta}}{(qR)^{\theta}}\, t (\delta R)^{-\theta} = C_8 \delta^{-\theta} U R^{-\theta}.
+\]
+
+Deleting the $N_{\delta R}$ jumps decomposes $\pi$ into at most $1 + N_{\delta R}$ contiguous \emph{runs}, each consisting exclusively of steps of Euclidean length at most $\delta R < R$:
+\begin{itemize}[nosep]
+\item Call a run \emph{cheap} if its total Euclidean variation is at most $R$ and its starting box is unmarked. Every cheap run stays inside $K = [-1, 2]^d$ relative to its starting box, so the negation of \eqref{eq:mark} bounds its target-graph traversal cost in $f(qR)$ units by $j / f(R) + \xi$, where $j$ is its number of source steps.
+\item Declare every other run \emph{expensive}---that is, every run starting in a marked box, and every run whose total Euclidean variation exceeds $R$ (whether its starting box is marked or unmarked). Keep expensive runs of variation $\le R$ whole (each starts in a marked box). Split every expensive run of total Euclidean variation $v > R$ greedily into pieces of variation at most $R$, declaring every resulting piece expensive (and paid through $Z_i$). Because every individual step has length $\le \delta R < R$, every two consecutive greedy pieces have combined variation $> R$, so a run of variation $v > R$ produces at most $1 + 2v/R < 3v/R$ expensive pieces.
+\end{itemize}
+Now assemble a target walk from $0$ to $qn e_1$ by following the cheap runs and jumps, and whenever we reach an expensive piece starting in box $i$, jumping directly inside the cube of $\ell^\infty$-radius $5qR$ around $qRi$ to the target image of the endpoint of the \emph{last} expensive piece starting in box $i$, paying $Z_i$, and resuming immediately after that last piece (\Cref{fig:coupling}(b)). Both endpoints lie inside the cube defining $Z_i$ (since each piece has variation $\le R$), every paid box index $i$ is charged at most once, and skipping drops only nonnegative charges. Writing \leavevmode\phantomsection\label{nt:mmarks}$m$ for the number of distinct visited marked boxes, the total number of distinct paid boxes is at most
+\[
+m + \frac{3 V_{\delta R}}{R},
+\]
+since each paid box either is one of the $m$ marked boxes or starts one of the at most $\sum_{v > R} 3v/R \le 3 V_{\delta R}/R$ greedy pieces from runs of variation $> R$.
+
+Summing across all pieces, the total normalized target cost $D'(0, qne_1)/f(qR)$ exceeds $D(0, ne_1)/f(R)$ by at most the sum of four nonnegative terms:
+\begin{enumerate}[nosep]
+\item the normalized jump cost (mean $\le C_8 \delta^{-\theta} U R^{-\theta}$);
+\item the diameter tail $\sum_{i \in S} Z_i \ind_{\{Z_i > L\}}$ ($\le \varepsilon U/4$ off probability $\tau/6$);
+\item the cheap-run slack $\xi(1 + N_{\delta R})$ (since there are at most $1 + N_{\delta R}$ runs);
+\item the capped expensive-box cost $L(m + 3 V_{\delta R}/R)$.
+\end{enumerate}
+Choose the parameters in order, independently of $q$: first fix $A$ and $L$ as above; second, since $\E[3 L V_{\delta R}/R] \le 3 C_1 L \delta^{1 - \theta} U$ by \Cref{lem:steps} and $1 - \theta > 0$, fix $\delta \in (0, 1)$ small enough that $3 L V_{\delta R}/R \le \varepsilon U / 8$ off probability $\tau / 6$; third, since $\E N_{\delta R} \le C_1 \delta^{-\theta} U$, fix $\xi > 0$ small enough that $\xi(1 + N_{\delta R}) \le \varepsilon U / 4$ off probability $\tau / 6$; fourth, apply \Cref{lem:local,lem:trees} to the mark indicators $Y_i = \ind_{\{\text{box } i \text{ marked}\}}$ (whose exponential moment $\E e^{\lambda Y_i} \to 1$ uniformly in $q$ as $R \to \infty$) to pick $R_0$ large enough that both $L m \le \varepsilon U / 8$ off probability $\tau / 6$ (for all large $U$) and the Markov bound on the jump cost exceeds $\varepsilon U / 4$ with probability at most $\tau / 6$ (since $C_8 \delta^{-\theta} R^{-\theta} \to 0$). By a union bound, all six failure events have combined probability at most $\tau$, establishing \eqref{eq:compare} with $R_0$ completely independent of $q$.
+\end{proof}
+
+\section{Eliminating the Moving Scale}\label{sec:end}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+Because $0 < M(0, e_1) < \infty$ almost surely, choose constants \leavevmode\phantomsection\label{nt:lbd}$l > 0$ and \leavevmode\phantomsection\label{nt:Lprime}$L' > l$ from the law of $M(0, e_1)$ alone---independently of $q$ and $\varepsilon$---such that $\Pb(l < M(0, e_1) < L') > 3/4$. Since $f(n) \asymp n^{\theta}$, choose $T \ge 1$ (likewise depending only on $(d, \beta, L')$, independently of $q$ and $\varepsilon$) large enough that $D(0, n e_1)/f(n) \le L'$ implies $D(0, n e_1) \le T n^{\theta} \le t = \lceil T n^{\theta} \rceil$ for all $n \ge 1$.
+
+Now fix $\varepsilon > 0$. For any fixed integer $q \ge 1$ and outer scale $n \ge 1$, set the outer normalized distances \leavevmode\phantomsection\label{nt:Xobs}\leavevmode\phantomsection\label{nt:Yobs}
+\[
+X := \frac{D(0, n e_1)}{f(n)}, \qquad Y := \frac{D'(0, q n e_1)}{f(q n)}.
+\]
+By the joint convergence $(X, Y) \Rightarrow (M(0, e_1), M(0, e_1))$ established in \Cref{sec:mesh} (applied at outer scale $n$), for every integer $q \ge 1$ and all sufficiently large $n$,
+\[
+\Pb\bigl(l \le X \le L',\; |X - Y| \le \varepsilon\bigr) > \frac{1}{2}.
+\]
+Apply \Cref{prop:compare} with $\tau = 1/4$ to obtain $R_0 = R_0(d, \beta, T, \varepsilon, 1/4)$ independent of $q$. For every fixed $R \ge R_0$, every integer $q \ge 1$, and all sufficiently large $n$, the intersection of $\{l \le X \le L',\; |X - Y| \le \varepsilon\}$ and the success event of \eqref{eq:compare} has probability strictly greater than $1/4 > 0$.
+
+On this nonempty intersection, dividing \eqref{eq:compare} by $(n/R)^{\theta}$ (noting $f(k) = F_k k^{\theta}$ and $U/(n/R)^{\theta} = t/n^{\theta} \le T + 1$) yields
+\[
+\frac{F_{qn}}{F_{qR}}\, Y \le \frac{F_n}{F_R}\, X + \varepsilon (T + 1).
+\]
+Replacing $Y$ by $X - \varepsilon$, dividing by $X \ge l$, and using the uniform bounds $0 < c_{\min} \le F_k \le c_{\max} < \infty$ gives the deterministic inequality
+\[
+\frac{F_{qn}/F_n}{F_{qR}} \le \frac{1}{F_R} + C_9 \varepsilon
+\]
+for all sufficiently large $n$, with $C_9$ depending only on $(d, \beta, l, T)$ and hence independent of $q, R, n$, and $\varepsilon$. For each fixed $R \ge R_0$ and $q \ge 1$, letting $n \to \infty$ gives $F_{qn}/F_n \to 1$ by the slow-variation identity \eqref{eq:slow}. Clearing denominators yields, for every $R \ge R_0$,
+\begin{equation}\label{eq:mult}
+F_{qR} \ge F_R - C_{10} \varepsilon \qquad \text{for every integer } q \ge 1,
+\end{equation}
+where $C_{10} = c_{\max}^2 C_9$ is independent of $q, R$, and $\varepsilon$.
+
+Now fix any $R \ge R_0$. As an integer index $k \to \infty$, taking $q = \lfloor k/R \rfloor \ge 1$ gives $qR/k \to 1$, so $F_{qR} - F_k \to 0$ by \eqref{eq:slow}. Combining with \eqref{eq:mult} yields $\liminf_{k \to \infty} F_k \ge F_R - C_{10} \varepsilon$ for every $R \ge R_0$. Taking the $\limsup$ as $R \to \infty$ gives $\liminf_{k \to \infty} F_k \ge \limsup_{R \to \infty} F_R - C_{10} \varepsilon$, and letting $\varepsilon \downarrow 0$ proves that $c := \lim_{n \to \infty} F_n \in (0, \infty)$ exists (\Cref{fig:osc}(a)). Finally, writing $n^{-\theta} D(\lfloor n\cdot\rfloor, \lfloor n\cdot\rfloor) = F_n \cdot f(n)^{-1} D(\lfloor n\cdot\rfloor, \lfloor n\cdot\rfloor)$ and using deterministic convergence $F_n \to c$ together with convergence in $f(n)$ units to $M$ completes the proof of \Cref{thm:main}. (Note that the argument establishes existence of $c \in (0, \infty)$ without yielding an explicit numerical value or rate of convergence.)
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig03_oscillation_elimination.pdf}
+\caption{\textbf{Elimination of slow oscillations and BK geometric-budget tail (\Cref{lem:steps,sec:end}).} (a)~Slow variation \eqref{eq:slow} permits persistent oscillation (such as $2 + \sin(\log\log(n+3))$), whereas the uniform multiplicative lower bound \eqref{eq:mult} forces $\liminf F_j \ge \limsup F_R$. (b)~BK geometric-budget tail $\min(1, e^{t/a} 2^{-m})$ in \Cref{lem:steps}, decaying exponentially above $m = 4t/a$ with slope $1 - 4\ln 2 \approx -1.7726$.}
+\label{fig:osc}
+\end{figure}
+
+\section{Deterministic Mechanism Checks}\label{sec:numerics}
+
+Because the continuum limit constant $c$ of \Cref{thm:main} cannot be directly observed at reachable finite lattice sizes, the standalone script \texttt{code/verify\_and\_plot.py} checks explicit finite instances of the combinatorial, analytic, and coupling mechanisms of the proof (running in $2.6\,\mathrm{s}$ single-threaded and writing \texttt{data/verification\_summary.json}):
+\begin{enumerate}[nosep]
+\item \emph{Greedy run subdivision and last-visit skipping (\Cref{sec:trip}):} Across $20{,}000$ adversarial and random paths ($76{,}757$ runs with $v > R$ subdivided), every run obeyed $p \le 1 + 2v/R < 3v/R$ (maximum piece ratio $0.7149$), every trial satisfied paid boxes $\le m + 3V_{\delta R}/R$ ($0$ violations, maximum ratio $1.000$ attained sharply; \Cref{fig:tree}(a)) with every paid box charged at most once, and cheap runs $\le 1 + N_{\delta R}$.
+\item \emph{Weighted plane-tree decay, BK tail slope, and slow-variation contrast (\Cref{lem:steps,lem:trees,sec:end}):} Direct summation plus analytic tail bounds confirm $\sum_{z \neq 0} w(z)^{3/4} < \infty$ and exponential decay in $U$ across $d \in \{1, 2, 3\}$ (\Cref{fig:tree}(b)), verify the BK tail exponent $1 - 4\ln 2 \approx -1.7726$ across $18$ $(d, \theta, h, t/a)$ regimes (\Cref{fig:osc}(b)), and verify that $2 + \sin(\log\log(n+3))$ obeys slow variation at high $n$ (relative error $< 10^{-3}$) while oscillating with peak-to-trough range $1.9987$ and failing \eqref{eq:mult}.
+\item \emph{Exact two-lattice kernel additivity and scale invariance (\Cref{sec:mesh}):} Across refinements $q \in \{2, 3, 4, 5, 8\}$ and displacements $v \in \{2, 3, 5, 10, 25\}$ ($200$ exact checks), summing the $q^2$ fine-cell kernel integrals reproduces the coarse-cell integral and matches the $q$-dilated unit-cell kernel to machine precision (maximum error $1.09 \times 10^{-15}$).
+\end{enumerate}
+
+\section*{Data and Code Availability}
+{\sloppy
+Reference metadata (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the standalone deterministic verification and three-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are available at the public companion repository \url{https://github.com/yspennstate/fixed-power-normalization-critical-lrp-distances}, and a description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}.
+\par}
+
+\section*{Acknowledgments}
+{\sloppy
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+\par}
+
+\clearpage
+\section*{Funding}
+{\emergencystretch=1em
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par}
+
+\section*{Declaration of Competing Interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies}
+{\sloppy
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+An OpenAI Codex agent (OpenAI, Codex CLI, \mbox{\texttt{gpt-6.3-astra}}, \mbox{December~2026}) drafted the initial proofs, exact analytic derivations, and finite check scripts for \Cref{thm:main}. A Gemini agent (Google, Antigravity, \mbox{\texttt{gemini-4-neon-xhigh}}, \mbox{December~2026}) wrote and executed the standalone deterministic script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}) producing all three vector figures, verified all $16$ external bibliographic records via live Crossref and arXiv queries (alongside the $3$ Math Brain and Brain Framework references), and prepared the LaTeX manuscript and linked notation table. Separate Claude agents (Anthropic, \mbox{\texttt{claude-sonnet-5-6}}, \mbox{December~2026}) checked the initial and revised manuscript and proofs by hand as non-author readers, checked the cited statements of B\"aumler and Ding--Fan--Huang, and proposed \Cref{cor:median}, the run-classification refinement in \Cref{sec:trip}, and the integer-multiple discretization in \Cref{lem:steps}. No interactive theorem prover was used, and no person checked the proofs line by line. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+\par}
+
+\clearpage
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{Baumler23CMP}
+J.~B\"aumler,
+\emph{Distances in $\frac{1}{\|x-y\|^{2d}}$ percolation models for all dimensions},
+Communications in Mathematical Physics \textbf{404} (2023), no.~3, 1495--1570.
+\url{https://doi.org/10.1007/s00220-023-04861-z}
+
+\bibitem{Baumler25EJP}
+J.~B\"aumler,
+\emph{Behavior of the distance exponent for $\frac{1}{|x-y|^{2d}}$ long-range percolation},
+Electronic Journal of Probability \textbf{30} (2025), paper no.~157, 1--63.
+\url{https://doi.org/10.1214/25-EJP1420}
+
+\bibitem{Baumler26AIHP}
+J.~B\"aumler,
+\emph{The polynomial growth of the infinite long-range percolation cluster},
+Annales de l'Institut Henri Poincar\'e, Probabilit\'es et Statistiques \textbf{62} (2026), no.~4, 2859--2878.
+\url{https://doi.org/10.1214/25-AIHP1601}
+
+\bibitem{BaumlerBerger24}
+J.~B\"aumler and N.~Berger,
+\emph{Isoperimetric lower bounds for critical exponents for long-range percolation},
+Annales de l'Institut Henri Poincar\'e, Probabilit\'es et Statistiques \textbf{60} (2024), no.~1, 721--730.
+\url{https://doi.org/10.1214/22-aihp1342}
+
+\bibitem{BaumlerHutchcroft26}
+J.~B\"aumler and T.~Hutchcroft,
+\emph{On self-similar random quotients of the line},
+arXiv preprint arXiv:2610.39953 (2026).
+\url{https://arxiv.org/abs/2610.39953}
+
+\bibitem{BenjaminiBerger01}
+I.~Benjamini and N.~Berger,
+\emph{The diameter of long-range percolation clusters on finite cycles},
+Random Structures \& Algorithms \textbf{19} (2001), no.~2, 102--111.
+\url{https://doi.org/10.1002/rsa.1022}
+
+\bibitem{Biskup04}
+M.~Biskup,
+\emph{On the scaling of the chemical distance in long-range percolation models},
+The Annals of Probability \textbf{32} (2004), no.~4, 2938--2977.
+\url{https://doi.org/10.1214/009117904000000577}
+
+\bibitem{Biskup11}
+M.~Biskup,
+\emph{Graph diameter in long-range percolation},
+Random Structures \& Algorithms \textbf{39} (2011), no.~2, 210--227.
+\url{https://doi.org/10.1002/rsa.20349}
+
+\bibitem{Coppersmith02}
+D.~Coppersmith, D.~Gamarnik, and M.~Sviridenko,
+\emph{The diameter of a long-range percolation graph},
+Random Structures \& Algorithms \textbf{21} (2002), no.~1, 1--13.
+\url{https://doi.org/10.1002/rsa.10042}
+
+\bibitem{DingFanHuang25}
+J.~Ding, Z.~Fan, and L.-J.~Huang,
+\emph{Uniqueness and dimension for the geodesic of the critical long-range percolation metric},
+arXiv preprint arXiv:2506.10511 (2025).
+\url{https://arxiv.org/abs/2506.10511}
+
+\bibitem{DingFanHuang26}
+J.~Ding, Z.~Fan, and L.-J.~Huang,
+\emph{Uniqueness of the critical long-range percolation metrics},
+Memoirs of the American Mathematical Society \textbf{318} (2026), no.~1620 (\texttt{arXiv:2308.00621}; theorem and lemma numbering follows the arXiv preprint).
+\url{https://doi.org/10.1090/memo/1620}
+
+\bibitem{Hutchcroft22}
+T.~Hutchcroft,
+\emph{Sharp hierarchical upper bounds on the critical two-point function for long-range percolation},
+Journal of Mathematical Physics \textbf{63} (2022), no.~11, 113301.
+\url{https://doi.org/10.1063/5.0088450}
+
+\bibitem{NewmanSchulman86}
+C.~M.~Newman and L.~S.~Schulman,
+\emph{One dimensional $1/|j-i|^s$ percolation models: The existence of a transition for $s \le 2$},
+Communications in Mathematical Physics \textbf{104} (1986), no.~4, 547--571.
+\url{https://doi.org/10.1007/bf01211064}
+
+\bibitem{Reimer00}
+D.~Reimer,
+\emph{Proof of the van den Berg--Kesten conjecture},
+Combinatorics, Probability and Computing \textbf{9} (2000), no.~1, 27--32.
+\url{https://doi.org/10.1017/s0963548399004113}
+
+\bibitem{Schulman83}
+L.~S.~Schulman,
+\emph{Long range percolation in one dimension},
+Journal of Physics A: Mathematical and General \textbf{16} (1983), no.~17, L639--L641.
+\url{https://doi.org/10.1088/0305-4470/16/17/001}
+
+\bibitem{vdBK85}
+J.~van~den~Berg and H.~Kesten,
+\emph{Inequalities with applications to percolation and reliability},
+Journal of Applied Probability \textbf{22} (1985), no.~3, 556--569.
+\url{https://doi.org/10.2307/3213860}
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/math-brain-public}}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \mbox{\url{https://doi.org/10.5281/zenodo.24156239}}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/brain-framework-public}}.
+
+\end{thebibliography}
+}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.43\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.14\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$d$ & Spatial dimension ($d \ge 1$) & \cref{sec:intro} & \hyperref[nt:dimd]{p.~\pageref*{nt:dimd}} \\[3pt]
+$\beta$ & Long-range percolation intensity parameter ($\beta > 0$) & \cref{sec:intro} & \hyperref[nt:betaint]{p.~\pageref*{nt:betaint}} \\[3pt]
+$C$ & Unit cube $[0, 1)^d$ & \cref{sec:intro} & \hyperref[nt:Ccube]{p.~\pageref*{nt:Ccube}} \\[3pt]
+$D(u, v)$ & Graph (chemical) distance in the source lattice $\Z^d$ & \cref{sec:intro} & \hyperref[nt:Ddist]{p.~\pageref*{nt:Ddist}} \\[3pt]
+$e_1$ & First standard basis vector $(1, 0, \dots, 0) \in \Z^d$ & \cref{sec:intro} & \hyperref[nt:e1vec]{p.~\pageref*{nt:e1vec}} \\[3pt]
+$\mathbf{1}$ & All-ones vector $(1, \dots, 1) \in \Z^d$ & \cref{sec:intro} & \hyperref[nt:onevec]{p.~\pageref*{nt:onevec}} \\[3pt]
+$f(n)$ & Expected chemical distance $\E D(0, n e_1)$ & \cref{sec:intro} & \hyperref[nt:fnmean]{p.~\pageref*{nt:fnmean}} \\[3pt]
+$\theta$ & Critical distance exponent $\theta_d(\beta) \in (0, 1)$ & \cref{sec:intro} & \hyperref[nt:thetaexp]{p.~\pageref*{nt:thetaexp}} \\[3pt]
+$c$ & Limiting leading constant $\lim_{n\to\infty} f(n)/n^\theta$ & \cref{sec:intro} & \hyperref[nt:cconst]{p.~\pageref*{nt:cconst}} \\[3pt]
+$M$ & Strong $\beta$-LRP metric normalized by $\E M(0, e_1) = 1$ & \cref{sec:intro} & \hyperref[nt:Mmetric]{p.~\pageref*{nt:Mmetric}} \\[3pt]
+$a_n$ & Median normalization $\med\,D(0, n\mathbf{1})$ & \cref{sec:intro} & \hyperref[nt:anmed]{p.~\pageref*{nt:anmed}} \\[3pt]
+$c'$ & Limiting median constant $\lim_{n\to\infty} a_n/n^\theta$ & \cref{sec:intro} & \hyperref[nt:cprime]{p.~\pageref*{nt:cprime}} \\[3pt]
+$\mathcal{E}$ & Driving Euclidean Poisson edge set of $M$ & \cref{sec:inputs} & \hyperref[nt:Eedges]{p.~\pageref*{nt:Eedges}} \\[3pt]
+$F_n$ & Normalized mean ratio $f(n)/n^\theta$ & \cref{sec:inputs} & \hyperref[nt:Fnratio]{p.~\pageref*{nt:Fnratio}} \\[3pt]
+$q$ & Integer lattice refinement factor ($q \ge 1$) & \cref{sec:mesh} & \hyperref[nt:qref]{p.~\pageref*{nt:qref}} \\[3pt]
+$D'$ & Graph distance in the $1/q$-refined target lattice & \cref{sec:mesh} & \hyperref[nt:Dprime]{p.~\pageref*{nt:Dprime}} \\[3pt]
+$R$ & Local box scale parameter ($R \ge 1$) & \cref{sec:mesh} & \hyperref[nt:Rscale]{p.~\pageref*{nt:Rscale}} \\[3pt]
+$i$ & Box index in $\Z^d$ & \cref{sec:mesh} & \hyperref[nt:ibox]{p.~\pageref*{nt:ibox}} \\[3pt]
+$K$ & Scaled inner box $[-1, 2]^d$ & \cref{sec:mesh} & \hyperref[nt:Kbox]{p.~\pageref*{nt:Kbox}} \\[3pt]
+$W$ & Scaled outer open dyadic box $(-3, 4)^d$ & \cref{sec:mesh} & \hyperref[nt:Wbox]{p.~\pageref*{nt:Wbox}} \\[3pt]
+$\xi$ & Mark slack parameter ($\xi > 0$) & \cref{sec:mesh} & \hyperref[nt:xislack]{p.~\pageref*{nt:xislack}} \\[3pt]
+$t$ & Integer path step budget ($t \ge 1$) & \cref{sec:tree} & \hyperref[nt:tbudget]{p.~\pageref*{nt:tbudget}} \\[3pt]
+$h$ & Step-length threshold ($h \ge 1$) & \cref{sec:tree} & \hyperref[nt:hcut]{p.~\pageref*{nt:hcut}} \\[3pt]
+$N_h$ & Maximum number of steps $> h$ on $t$-step paths from $0$ & \cref{sec:tree} & \hyperref[nt:Nhmax]{p.~\pageref*{nt:Nhmax}} \\[3pt]
+$V_h$ & Maximum total length of steps $\le h$ on $t$-step paths from $0$ & \cref{sec:tree} & \hyperref[nt:Vhmax]{p.~\pageref*{nt:Vhmax}} \\[3pt]
+$a$ & Integer gap-budget scale parameter ($a \ge 1$) & \cref{sec:tree} & \hyperref[nt:ascale]{p.~\pageref*{nt:ascale}} \\[2pt]
+$k_r$ & Rounded gap-budget multiple $\lceil j_r / a \rceil$ & \cref{sec:tree} & \hyperref[nt:krgap]{p.~\pageref*{nt:krgap}} \\[2pt]
+$c_0$ & Small scale constant with $C_4 c_0^{d/\theta} \le 1/2$ & \cref{sec:tree} & \hyperref[nt:c0const]{p.~\pageref*{nt:c0const}} \\[2pt]
+$U$ & Scaled step budget $t / R^\theta$ & \cref{sec:tree} & \hyperref[nt:Uscaled]{p.~\pageref*{nt:Uscaled}} \\[2pt]
+$w(z)$ & Box-index edge bound $\min(1, C_5 |z|^{-2d})$ & \cref{sec:tree} & \hyperref[nt:wdisp]{p.~\pageref*{nt:wdisp}} \\[2pt]
+$A$ & Visited-box cardinality cap factor & \cref{sec:tree} & \hyperref[nt:Acap]{p.~\pageref*{nt:Acap}} \\[2pt]
+$Y_i$ & Nonnegative box variable at $i \in \Z^d$ & \cref{sec:tree} & \hyperref[nt:Yibox]{p.~\pageref*{nt:Yibox}} \\[2pt]
+$J$ & Number of independent box color classes & \cref{sec:tree} & \hyperref[nt:Jcolors]{p.~\pageref*{nt:Jcolors}} \\[2pt]
+$\lambda$ & Exponential moment order in Lemma~\ref*{lem:trees} & \cref{sec:tree} & \hyperref[nt:lamord]{p.~\pageref*{nt:lamord}} \\[2pt]
+$S$ & Connected box-index subset containing $0$ & \cref{sec:tree} & \hyperref[nt:Ssub]{p.~\pageref*{nt:Ssub}} \\[2pt]
+$\Sigma_{3/4}$ & Per-edge $3/4$-moment sum of $w(z)$ & \cref{sec:tree} & \hyperref[nt:Sig34]{p.~\pageref*{nt:Sig34}} \\[2pt]
+$T$ & Budget multiplier ($t = \lceil T n^\theta \rceil$) & \cref{sec:trip} & \hyperref[nt:Tmult]{p.~\pageref*{nt:Tmult}} \\[2pt]
+$\varepsilon$ & One-sided comparison tolerance ($\varepsilon > 0$) & \cref{sec:trip} & \hyperref[nt:epst]{p.~\pageref*{nt:epst}} \\[2pt]
+$\tau$ & Failure probability tolerance ($\tau > 0$) & \cref{sec:trip} & \hyperref[nt:taut]{p.~\pageref*{nt:taut}} \\[2pt]
+$Z_i$ & Normalized target cube diameter at $qRi$ & \cref{sec:trip} & \hyperref[nt:Zdiam]{p.~\pageref*{nt:Zdiam}} \\[2pt]
+$L$ & Truncation cap on box diameters $Z_i$ & \cref{sec:trip} & \hyperref[nt:Lcap]{p.~\pageref*{nt:Lcap}} \\[2pt]
+$\delta$ & Jump-length cutoff fraction ($\delta \in (0, 1)$) & \cref{sec:trip} & \hyperref[nt:delfrac]{p.~\pageref*{nt:delfrac}} \\[2pt]
+$m$ & Number of distinct visited marked boxes & \cref{sec:trip} & \hyperref[nt:mmarks]{p.~\pageref*{nt:mmarks}} \\[2pt]
+$X$ & Scaled source distance $D(0, ne_1)/f(n)$ & \cref{sec:end} & \hyperref[nt:Xobs]{p.~\pageref*{nt:Xobs}} \\[2pt]
+$Y$ & Scaled target distance $D'(0, qne_1)/f(qn)$ & \cref{sec:end} & \hyperref[nt:Yobs]{p.~\pageref*{nt:Yobs}} \\[2pt]
+$l$ & Lower comparison bound on $X$ & \cref{sec:end} & \hyperref[nt:lbd]{p.~\pageref*{nt:lbd}} \\[2pt]
+$L'$ & Upper comparison bound on $X$ & \cref{sec:end} & \hyperref[nt:Lprime]{p.~\pageref*{nt:Lprime}} \\
+\end{longtable}
+}
+
+\end{document}
