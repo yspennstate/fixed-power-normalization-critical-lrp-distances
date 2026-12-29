@@ -1,0 +1,56 @@
+{
+  "module1_subdivision_and_skipping": {
+    "trials_checked": 20000,
+    "long_runs_subdivided": 76757,
+    "max_piece_over_3vR": 0.714868,
+    "max_paid_over_bound": 1.0,
+    "violations": 0,
+    "elapsed_s": 1.721
+  },
+  "module2_analytic_mechanisms": {
+    "tree_sums_by_dim": {
+      "1": {
+        "partial_sum_w34": 9.3432,
+        "tail_ub": 1.7889,
+        "B_tree": 46.0986,
+        "lam_crit": 3064.63,
+        "log_bound_U10": -76.616
+      },
+      "2": {
+        "partial_sum_w34": 34.5098,
+        "tail_ub": 2.7925,
+        "B_tree": 150.2471,
+        "lam_crit": 20049.13,
+        "log_bound_U10": -100.246
+      },
+      "3": {
+        "partial_sum_w34": 92.8476,
+        "tail_ub": 8.3776,
+        "B_tree": 405.4624,
+        "lam_crit": 120100.56,
+        "log_bound_U10": -120.101
+      }
+    },
+    "bk_exponent_slope": -1.772589,
+    "bk_regimes_checked": 18,
+    "osc_max_sv_err_high_n": 0.000922,
+    "osc_peak_to_trough": 1.9987,
+    "all_analytic_pass": true,
+    "elapsed_s": 0.0
+  },
+  "module3_two_lattice_coupling": {
+    "refinements_q_checked": [
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "exact_kernel_and_scale_checks": 200,
+    "max_additivity_scale_err": 1.0924421089963943e-15,
+    "exact_marginal_invariance": true,
+    "elapsed_s": 0.0
+  },
+  "total_elapsed_s": 2.557,
+  "figures_generated": 3
+}
